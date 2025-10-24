@@ -39,7 +39,7 @@ namespace MercatorTestDemo.StepDefinitions
         [When("I see the {string} page")]
         public void WhenISeeThePage(string products)
         {
-            productPages = new ProductPages(loginPage.driver);
+            productPages = new ProductPages(loginPage.browser);
             productPages.waitForPageLoad(products);
         }
 
@@ -59,7 +59,7 @@ namespace MercatorTestDemo.StepDefinitions
         {
             if (customerCart == null)
             {
-                customerCart = new CustomerCart(loginPage.driver);
+                customerCart = new CustomerCart(loginPage.browser);
             }
             customerCart.verifyCart(newPriceText);
         }

@@ -7,18 +7,18 @@ namespace MercatorTestDemo.Pages
 {
    public class ProductPages
     {
-        public IWebDriver driver;
+        public IWebDriver browser;
 
-        public ProductPages(IWebDriver driver)
+        public ProductPages(IWebDriver browser)
         {
-            this.driver = driver;
+            this.browser = browser;
         }
 
         public void waitForPageLoad(string products)
         {
             Thread.Sleep(1000);
             Console.WriteLine("I see the" + products + " page");
-            Assert.That(driver.PageSource.Contains(products), Is.True);
+            Assert.That(browser.PageSource.Contains(products), Is.True);
         }
 
         public double selectItemOnPage(string value, double oldPriceText)
@@ -29,7 +29,7 @@ namespace MercatorTestDemo.Pages
             for (int i = 1; i <= 6; i++)
             {
                 var xpath = "//*[@id='inventory_container']/div/div[" + i + "]/div[2]/div[2]/div";
-                string price = driver.FindElement(By.XPath(xpath)).Text;
+                string price = browser.FindElement(By.XPath(xpath)).Text;
                 if (price == null)
                     throw new InvalidOperationException($"Price element not found for item {i}.");
 
@@ -45,7 +45,7 @@ namespace MercatorTestDemo.Pages
             }
 
             var addToCart = $"/html/body/div/div/div/div[2]/div/div/div/div[{locator}]/div[2]/div[2]/button";
-            driver.FindElement(By.XPath(addToCart))?.Click();
+            browser.FindElement(By.XPath(addToCart))?.Click();
 
             return oldPriceText;
         }

@@ -6,7 +6,7 @@ namespace MercatorTestDemo.Pages
 {
     public class Loginpage
     {
-        public IWebDriver driver;
+        public IWebDriver browser;
 
         public void pageSetup()
         {
@@ -15,25 +15,25 @@ namespace MercatorTestDemo.Pages
             options.AddArgument("--ignore-certificate-errors");
             options.AddArgument("--disable-popup-blocking");
             options.AddArgument("--incognito");
-            driver = new ChromeDriver(options);
+            browser = new ChromeDriver(options);
         }
 
         public void Navigation(string TargetURL)
         {
-            driver.Navigate().GoToUrl(TargetURL);
+            browser.Navigate().GoToUrl(TargetURL);
         }
 
         internal void enterUsername(string username)
         {
             Console.WriteLine("I enter the username " + username);
-            driver.FindElement(By.Id("user-name")).SendKeys(username);
+            browser.FindElement(By.Id("user-name")).SendKeys(username);
         }
 
         internal void enterPassword(string password)
         {
             Console.WriteLine("I enter password" + password);
-            driver.FindElement(By.Id("password")).SendKeys(password);
-            driver.FindElement(By.Id("login-button")).SendKeys(Keys.Enter);
+            browser.FindElement(By.Id("password")).SendKeys(password);
+            browser.FindElement(By.Id("login-button")).SendKeys(Keys.Enter);
         }
     }
 }
